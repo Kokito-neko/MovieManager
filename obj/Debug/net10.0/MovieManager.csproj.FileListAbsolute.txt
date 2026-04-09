@@ -57,3 +57,4 @@ C:\Users\alms0\MovieManager\obj\Debug\net10.0\refint\MovieManager.dll
 C:\Users\alms0\MovieManager\obj\Debug\net10.0\MovieManager.pdb
 C:\Users\alms0\MovieManager\obj\Debug\net10.0\MovieManager.genruntimeconfig.cache
 C:\Users\alms0\MovieManager\obj\Debug\net10.0\ref\MovieManager.dll
+C:\Users\alms0\MovieManager\obj\Debug\net10.0\MovieManager.sourcelink.json

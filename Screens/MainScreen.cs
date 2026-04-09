@@ -1,5 +1,6 @@
 using MovieManager.Models;
 using MovieManager.Services;
+using Spectre.Console;
 
 namespace MovieManager.Screens;
 
@@ -68,10 +69,31 @@ public class MainScreen {
     Console.ReadKey();
   }
 
+  // 🔥 AQUÍ ESTÁ EL CAMBIO (CUADRO BONITO)
   void ShowAll() {
     var movies = _service.GetAll();
-    foreach (var m in movies)
-      Console.WriteLine($"{m.Title} - {m.Genre} - {m.Status} - ⭐{m.Rating}");
+
+    var table = new Table();
+    table.Border(TableBorder.Rounded);
+
+    table.AddColumn("[yellow]Id[/]");
+    table.AddColumn("[yellow]Título[/]");
+    table.AddColumn("[yellow]Género[/]");
+    table.AddColumn("[yellow]Estado[/]");
+    table.AddColumn("[yellow]⭐ Rating[/]");
+
+    foreach (var m in movies) {
+      table.AddRow(
+        m.Id.ToString(),
+        m.Title!,
+        m.Genre!,
+        m.Status!,
+        m.Rating.ToString()
+      );
+    }
+
+    AnsiConsole.Clear();
+    AnsiConsole.Write(table);
 
     Console.ReadKey();
   }
