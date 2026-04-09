@@ -31,4 +31,29 @@ public class MovieRepository {
     if (!_context.Movies.Any()) return 0;
     return _context.Movies.Average(m => m.Rating);
   }
+
+  // 🔥 NUEVO
+  public int Update(MovieModel movie) {
+    var existing = _context.Movies.Find(movie.Id);
+
+    if (existing is null) return 0;
+
+    existing.Title = movie.Title;
+    existing.Genre = movie.Genre;
+    existing.Year = movie.Year;
+    existing.Status = movie.Status;
+    existing.Rating = movie.Rating;
+    existing.Comment = movie.Comment;
+
+    return _context.SaveChanges();
+  }
+
+  public int Delete(int id) {
+    var movie = _context.Movies.Find(id);
+
+    if (movie is null) return 0;
+
+    _context.Movies.Remove(movie);
+    return _context.SaveChanges();
+  }
 }

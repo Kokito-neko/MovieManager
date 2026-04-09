@@ -15,4 +15,6 @@ public class MovieService {
   public List<MovieModel> GetByStatus(string status) => _repo.GetByStatus(status);
   public List<MovieModel> GetByGenre(string genre) => _repo.GetByGenre(genre);
   public double GetAverageRating() => _repo.GetAverageRating();
+  public int Update(MovieModel movie) => _repo.Update(movie);
+  public int Delete(int id) => _repo.Delete(id);
 }
